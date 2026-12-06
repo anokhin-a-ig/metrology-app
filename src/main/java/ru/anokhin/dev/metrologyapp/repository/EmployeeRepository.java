@@ -9,8 +9,4 @@ import java.util.Optional;
 @Repository
 public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
-    boolean existsByEmail(String email);
-
-    boolean existsByFactoryNumber(String s);
-
 }

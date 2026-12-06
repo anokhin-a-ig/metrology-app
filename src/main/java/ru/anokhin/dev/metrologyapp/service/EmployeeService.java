@@ -21,15 +21,4 @@ public class EmployeeService {
         this.employeeRepository = repo;
     }
 
-    public Employee save(Employee employee) {
-       return employeeRepository.save(employee);
-    }
-
-    public boolean existByEmail(String email) {
-        return employeeRepository.existsByEmail(email);
-    }
-
-    public boolean existByFactoryNumber(String s) {
-        return employeeRepository.existsByFactoryNumber(s);
-    }
 }

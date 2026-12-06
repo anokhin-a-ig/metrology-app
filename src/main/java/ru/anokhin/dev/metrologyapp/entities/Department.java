@@ -47,16 +47,4 @@ public class Department {
 
     @Column(name = "change_at")
     private LocalDateTime changeAt;
-
-    @PrePersist
-    public void onPersist() {
-        this.setCreateAt(LocalDateTime.now());
-        this.setChangeAt(LocalDateTime.now());
-        this.setArchive(false);
-    }
-
-    @PreUpdate
-    public void onUpdate() {
-        this.setChangeAt(LocalDateTime.now());
-    }
 }

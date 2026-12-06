@@ -1,7 +1,6 @@
 package ru.anokhin.dev.metrologyapp.mapper;
 
 import org.springframework.stereotype.Component;
-import ru.anokhin.dev.metrologyapp.dto.entity.DepartmentDto;
 import ru.anokhin.dev.metrologyapp.dto.request.EmployeeRequestDto;
 import ru.anokhin.dev.metrologyapp.dto.response.EmployeeResponseDto;
 import ru.anokhin.dev.metrologyapp.entities.Department;
@@ -40,7 +39,6 @@ public class EmployeeMapper {
                 e.getFactoryNumber(),
                 e.getDateOfEmployment(),
                 e.getDismissalDate(),
-                new DepartmentDto(e.getDepartment()),
                 e.getPosition(),
                 e.getSpecialty(),
                 e.getQualificationLevel(),
