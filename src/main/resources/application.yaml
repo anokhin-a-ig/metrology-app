@@ -35,3 +35,7 @@ spring:
   liquibase:
     enabled: true
     change-log: classpath:/db/changelog/db.changelog-master.xml
+
+  banner:
+    charset: UTF-8
+    location: banner.txt
