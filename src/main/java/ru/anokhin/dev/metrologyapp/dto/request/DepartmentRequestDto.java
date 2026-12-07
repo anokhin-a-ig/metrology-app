@@ -1,5 +1,7 @@
 package ru.anokhin.dev.metrologyapp.dto.request;
 
+import ru.anokhin.dev.metrologyapp.entities.enums.DepartmentType;
+
 /**
  * DTO запроса
  * @param name - имя департамента (String)
@@ -8,7 +10,7 @@ package ru.anokhin.dev.metrologyapp.dto.request;
  */
 public record DepartmentRequestDto(
         String name,
-        String type,
+        DepartmentType type,
         Long parent
 ) {
 }
