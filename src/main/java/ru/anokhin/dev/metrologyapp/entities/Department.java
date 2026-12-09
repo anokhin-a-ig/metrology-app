@@ -22,7 +22,7 @@ public class Department {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "name", nullable = false, unique = true)
+    @Column(name = "name", nullable = false)
     private String name; // наименование (например, "Цех №69", "Участок 1", "Лаборатория метрологии")
 
     @Column(name = "type", nullable = false)

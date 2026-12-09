@@ -1,5 +1,6 @@
 package ru.anokhin.dev.metrologyapp.service;
 
+import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.anokhin.dev.metrologyapp.dto.response.DepartmentFindResponseDto;
@@ -23,7 +24,7 @@ public class DepartmentService {
 
     public Department create(Department department) {
         if (departmentRepository.existsByName(department.getName())) {
-            throw new DepartmentAlreadyExistException("департамент с таким именем уже существует");
+            throw new DepartmentAlreadyExistException("департамент с name:" + department.getName() + " уже существует");
         }
         department.setCreateAt(LocalDateTime.now());
         department.setChangeAt(LocalDateTime.now());
@@ -32,8 +33,22 @@ public class DepartmentService {
         return departmentRepository.save(department);
     }
 
+    @Transactional(readOnly = true)
     public Department findById(Long id) {
         return departmentRepository.findById(id).orElseThrow(() ->
                 new DepartmentNotFoundException("Департамента с ID:" + id + " не найдено"));
+    }
+
+    public Department update(Department department) {
+        department.setChangeAt(LocalDateTime.now());
+        return departmentRepository.save(department);
+    }
+
+    public Department setArchive(Department department) {
+        LocalDateTime time = LocalDateTime.now();
+        department.setChangeAt(time);
+        department.setArchive(true);
+        department.setArchiveAt(time);
+        return departmentRepository.save(department);
     }
 }

@@ -34,4 +34,14 @@ public class DepartmentController {
     public ResponseEntity<List<DepartmentFindResponseDto>> findChildrenForDepartmentWithId(@PathVariable Long id) {
         return ResponseEntity.ok(departmentDtoService.findChildrenForDepartmentWithId(id));
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<DepartmentFindResponseDto> update(@RequestBody DepartmentRequestDto dto, @PathVariable Long id) {
+        return ResponseEntity.ok(departmentDtoService.update(dto, id));
+    }
+
+    @DeleteMapping("/{id}/archive")
+    public ResponseEntity<DepartmentFindResponseDto> setArchive(@PathVariable Long id) {
+        return ResponseEntity.ok(departmentDtoService.setArchive(id));
+    }
 }
