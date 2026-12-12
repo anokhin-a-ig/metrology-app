@@ -1,10 +1,6 @@
 server:
   port: 8080
 
-app:
-  cors:
-    allowed-origins: http://localhost:3000,http://127.0.0.1:3000
-
 management:
   endpoints:
     web:
@@ -30,8 +26,8 @@ spring:
     password: postgres
 
   jpa:
-#    hibernate:
-#      ddl-auto: create-drop
+    hibernate:
+      ddl-auto: update
     show-sql: true
     database: postgresql
     database-platform: org.hibernate.dialect.PostgreSQLDialect
@@ -39,3 +35,7 @@ spring:
   liquibase:
     enabled: true
     change-log: classpath:/db/changelog/db.changelog-master.xml
+
+  banner:
+    charset: UTF-8
+    location: banner.txt

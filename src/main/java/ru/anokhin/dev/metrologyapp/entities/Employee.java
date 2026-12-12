@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import ru.anokhin.dev.metrologyapp.entities.enums.EmployeeRole;
 import ru.anokhin.dev.metrologyapp.entities.enums.EmployeeStatus;
 
 import java.time.LocalDate;
@@ -29,15 +28,6 @@ public class Employee {
 
     @Column(name = "first_name")
     private String firstName; // Имя
-
-    @Column(name = "username")
-    private String username; // логин
-
-    @Column(name = "password")
-    private String password; // пароль
-
-    @Column(name = "role")
-    private EmployeeRole role; // роль
 
     @Column(name = "email")
     private String email;    // электронная почта

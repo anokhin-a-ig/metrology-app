@@ -22,7 +22,7 @@ public class Department {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "name", nullable = false, unique = true)
+    @Column(name = "name", nullable = false)
     private String name; // наименование (например, "Цех №69", "Участок 1", "Лаборатория метрологии")
 
     @Column(name = "type", nullable = false)
@@ -47,16 +47,4 @@ public class Department {
 
     @Column(name = "change_at")
     private LocalDateTime changeAt;
-
-    @PrePersist
-    public void onPersist() {
-        this.setCreateAt(LocalDateTime.now());
-        this.setChangeAt(LocalDateTime.now());
-        this.setArchive(false);
-    }
-
-    @PreUpdate
-    public void onUpdate() {
-        this.setChangeAt(LocalDateTime.now());
-    }
 }
