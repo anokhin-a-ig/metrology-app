@@ -11,7 +11,4 @@ import java.util.Optional;
 public interface DepartmentRepository extends JpaRepository<Department, Long> {
 
     boolean existsByName(String name);
-
-
-
 }

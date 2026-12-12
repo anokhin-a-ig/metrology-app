@@ -1,5 +1,9 @@
 package ru.anokhin.dev.metrologyapp.service.dto;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.anokhin.dev.metrologyapp.dto.request.DepartmentRequestDto;
@@ -96,5 +100,22 @@ public class DepartmentDtoService {
                 department.isArchive(),
                 department.getArchiveAt()
         );
+    }
+
+    @Transactional(readOnly = true)
+    public List<DepartmentFindResponseDto> findAllWithPageable(Integer limit, Integer offset) {
+        Pageable pageable = PageRequest.of(offset, limit, Sort.by(Sort.Direction.ASC, "id"));
+        Page<Department> departmentPage = departmentDtoRepository.findAll(pageable);
+        return departmentPage.stream()
+        .map(dep -> new DepartmentFindResponseDto(
+                dep.getId(),
+                dep.getName(),
+                dep.getType(),
+                dep.getParent().getId(),
+                dep.getCreateAt(),
+                dep.getChangeAt(),
+                dep.isArchive(),
+                dep.getArchiveAt()
+        )).toList();
     }
 }
