@@ -35,6 +35,7 @@ public class DepartmentController {
     }
 
     @GetMapping("/all/pageable")
+    @Description("Получение всех департаментов постраничное")
     public ResponseEntity<List<DepartmentFindResponseDto>> findAllWithPageable(
             @RequestParam(defaultValue = "0") Integer limit,
             @RequestParam(defaultValue = "5") Integer offset
