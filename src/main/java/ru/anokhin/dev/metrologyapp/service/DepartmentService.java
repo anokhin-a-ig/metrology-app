@@ -1,16 +1,13 @@
 package ru.anokhin.dev.metrologyapp.service;
 
-import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.anokhin.dev.metrologyapp.dto.response.DepartmentFindResponseDto;
 import ru.anokhin.dev.metrologyapp.entities.Department;
 import ru.anokhin.dev.metrologyapp.exception.department.DepartmentAlreadyExistException;
 import ru.anokhin.dev.metrologyapp.exception.department.DepartmentNotFoundException;
 import ru.anokhin.dev.metrologyapp.repository.DepartmentRepository;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
 
 @Service
 @Transactional

@@ -13,7 +13,7 @@
 
     <groupId>ru.anokhin.dev</groupId>
     <artifactId>metrology-app</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>${projectVersion}</version>
 
     <properties>
         <java.version>17</java.version>

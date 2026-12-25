@@ -33,14 +33,15 @@ public class Department {
     @JoinColumn(name = "parent_id")
     private Department parent; // родительское подразделение
 
+    // TODO children с CascadeType.ALL + parent — при удалении родителя удалятся дети, но parent в детях останется ссылкой на удалённый объект. Обычно для иерархий используют CascadeType.PERSIST/MERGE без REMOVE, либо orphanRemoval. Подумайте о семантике.
     @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Department> children = new ArrayList<>(); // дочерние подразделения
 
-    @Column(name = "create_at", nullable = false)
+    @Column(name = "create_at", updatable = false, nullable = false)
     private LocalDateTime createAt;
 
     @Column(name = "archive")
-    private boolean isArchive;
+    private boolean archive;
 
     @Column(name = "archive_at")
     private LocalDateTime archiveAt;

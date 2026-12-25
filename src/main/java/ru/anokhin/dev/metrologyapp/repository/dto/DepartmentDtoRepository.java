@@ -13,14 +13,14 @@ public interface DepartmentDtoRepository extends JpaRepository<Department, Long>
 
     @Query("""
             SELECT
-            d.id, d.name, d.type, d.parent.id, d.createAt, d.changeAt, d.isArchive, d.archiveAt
+            d.id, d.name, d.type, d.parent.id, d.createAt, d.changeAt, d.archive, d.archiveAt
             FROM Department d WHERE d.id = :id
             """)
     Optional<DepartmentFindResponseDto> findByIdWithoutParent(Long id);
 
 
     @Query("""
-            SELECT d.id, d.name, d.type, d.parent.id, d.createAt, d.changeAt, d.isArchive, d.archiveAt FROM Department d WHERE d.parent.id = :id
+            SELECT d.id, d.name, d.type, d.parent.id, d.createAt, d.changeAt, d.archive, d.archiveAt FROM Department d WHERE d.parent.id = :id
             """)
     List<DepartmentFindResponseDto> findChildrenForDepartmentWithId(Long id);
 }

@@ -8,14 +8,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.test.context.TestComponent;
 import ru.anokhin.dev.metrologyapp.entities.Department;
 import ru.anokhin.dev.metrologyapp.entities.enums.DepartmentType;
 import ru.anokhin.dev.metrologyapp.exception.department.DepartmentAlreadyExistException;
 import ru.anokhin.dev.metrologyapp.repository.DepartmentRepository;
 import ru.anokhin.dev.metrologyapp.service.DepartmentService;
-
-import static org.hamcrest.Matchers.any;
 
 @ExtendWith(MockitoExtension.class)
 public class DepartmentServiceTests {

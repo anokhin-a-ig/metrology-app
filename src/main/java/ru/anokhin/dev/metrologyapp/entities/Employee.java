@@ -7,13 +7,14 @@ import lombok.NoArgsConstructor;
 import ru.anokhin.dev.metrologyapp.entities.enums.EmployeeStatus;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "employee")
 @Data
 @NoArgsConstructor
-@EqualsAndHashCode(exclude = {"certifications", "measurements", "performedVerifications"})
+@EqualsAndHashCode(exclude = {"allowances", "certificates", "measurements"})
 public class Employee {
 
     @Id
@@ -35,7 +36,7 @@ public class Employee {
     @Column(name = "factory_number")
     private String factoryNumber;    // табельный номер
 
-    @Column(name = "date_of_employment", updatable = false)
+    @Column(name = "date_of_employment", updatable = false, nullable = false)
     private LocalDate dateOfEmployment;// дата приёма на работу
 
     @Column(name = "dismissal_date")
@@ -52,24 +53,18 @@ public class Employee {
     @Column(name = "qualification_level")
     private String qualificationLevel;    // разряд/категория
 
-    @OneToMany(mappedBy = "employee")
-    private List<Certificate> certifications;    // сертификаты
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL)
+    private List<Allowance> allowances = new ArrayList<>();    // допуски
+
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL)
+    private List<Certificate> certificates = new ArrayList<>(); // сертификаты, которые выдал сотрудник
 
     @Column(name = "safety_training_date")
     private LocalDate safetyTrainingDate;    // дата обучения по охране труда
-
-    @Column(name = "access_level")
-    private String accessLevel;    // уровень допуска
-
-    @Column(name = "is_active")
-    private boolean isActive;    // работает / уволен
 
     @Enumerated(EnumType.STRING)
     private EmployeeStatus status;    // статус (на смене, в отпуске, на больничном)
 
     @OneToMany(mappedBy = "employeeOwner", fetch = FetchType.LAZY)
     private List<Measurement> measurements; // приборы, за которые отвечает работник
-
-    @OneToMany(mappedBy = "metrologist", fetch = FetchType.LAZY)
-    private List<Measurement> performedVerifications; // поверки, которые провёл работник
 }

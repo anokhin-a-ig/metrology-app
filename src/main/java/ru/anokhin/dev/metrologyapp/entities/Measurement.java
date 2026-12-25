@@ -4,16 +4,18 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import ru.anokhin.dev.metrologyapp.entities.enums.VerificationMethod;
-import ru.anokhin.dev.metrologyapp.entities.enums.VerificationStatus;
+import lombok.RequiredArgsConstructor;
+import ru.anokhin.dev.metrologyapp.entities.enums.measurement.MeasurementStatus;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "measurement")
 @Data
 @NoArgsConstructor
-@EqualsAndHashCode
+@EqualsAndHashCode(exclude = {"certificates", "departmentOwner", "employeeOwner"})
 public class Measurement {
 
     @Id
@@ -47,8 +49,8 @@ public class Measurement {
     @Column(name = "resolution")
     private String resolution; // разрядность/разрешение - если применимо
 
-    @Column(name = "certificate")
-    private String certificate; // номер свидетельства о поверке - документ подтверждающий поверку
+    @OneToMany(mappedBy = "measurement", cascade = CascadeType.ALL)
+    private List<Certificate> certificates = new ArrayList<>(); // номер свидетельства о поверке - документ подтверждающий поверку
 
     @Column(name = "last_verification_date")
     private LocalDate lastVerificationDate; // дата последней поверки - когда проводилась
@@ -57,18 +59,11 @@ public class Measurement {
     private LocalDate nextVerificationDate; //дата следующей поверки - срок действия поверки
 
     @Column(name = "calibration_interval")
-    private Long calibrationInterval; // межповерочный интервал - периодичность поверки (месяцы/годы)
-
-    @Enumerated(EnumType.STRING)
-    private VerificationMethod verificationMethod; // метод поверки - первичная/периодическая/внеочередная
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "metrologist_id")
-    private Employee metrologist; // метролог - кто выполнял поверку
+    private Integer calibrationInterval; // межповерочный интервал - периодичность поверки (дни)
 
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
-    private VerificationStatus status; // статус - годен/не годен/на поверке/в ремонте
+    private MeasurementStatus status; // статус - годен/не годен/на поверке/в ремонте
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_owner_id")
@@ -78,8 +73,11 @@ public class Measurement {
     @JoinColumn(name = "employee_owner_id")
     private Employee employeeOwner; // ответственное лицо - кто отвечает за прибор
 
-    @Column(name = "date_of_commissioning")
+    @Column(name = "date_of_commissioning", updatable = false, nullable = false)
     private LocalDate dateOfCommissioning; // дата ввода в эксплуатацию
+
+    @Column(name = "date_of_dismiss_commissioning")
+    private LocalDate dateOfDismissCommissioning; // дата вывода из эксплуатации
 
     @Column(name = "note")
     private String note; // примечания - дополнительная информация

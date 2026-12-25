@@ -10,7 +10,6 @@ import ru.anokhin.dev.metrologyapp.dto.request.DepartmentRequestDto;
 import ru.anokhin.dev.metrologyapp.dto.response.DepartmentFindResponseDto;
 import ru.anokhin.dev.metrologyapp.dto.response.DepartmentSaveResponseDto;
 import ru.anokhin.dev.metrologyapp.entities.Department;
-import ru.anokhin.dev.metrologyapp.entities.enums.DepartmentType;
 import ru.anokhin.dev.metrologyapp.exception.department.DepartmentAlreadyExistException;
 import ru.anokhin.dev.metrologyapp.exception.department.DepartmentNotFoundException;
 import ru.anokhin.dev.metrologyapp.repository.DepartmentRepository;
